@@ -105,7 +105,7 @@
   #naiamJoy .lbl{position:absolute;left:0;right:0;bottom:-20px;text-align:center;color:#dff5ef;font:700 10px ui-sans-serif,system-ui;letter-spacing:.18em}
   #naiamTurbo{position:fixed;right:18px;bottom:34px;z-index:35;width:92px;height:92px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(139,92,246,.45);color:#fff;font:800 14px ui-sans-serif,system-ui;backdrop-filter:blur(12px);display:none;touch-action:none}
   #naiamTurbo:active{background:rgba(46,230,168,.65)}
-  @media(pointer:coarse){#naiamJoy{display:block}#naiamTurbo{display:block}#naiamPad{display:none!important}}
+  @media(pointer:coarse){#naiamJoy{display:block}#naiamTurbo{display:none!important}#naiamPad{display:none!important}}
 
   @media(max-width:700px){
     #hud{display:none!important}
@@ -177,7 +177,7 @@
 (() => {
   const touch = matchMedia('(pointer: coarse)').matches;
   const steps = [
-    {t:'Navegá el barco', p: touch ? 'En la compu navegás con WASD o flechas. En el teléfono navegás con el joystick de abajo a la izquierda y el botón TURBO de la derecha para ir más rápido.' : 'Usá WASD o las flechas: W y S regulan velocidad o escota, A y D meten timón a babor y estribor. Mantené Shift para ir mucho más rápido.', k:['W','A','S','D','↑','←','↓','→','Shift = turbo']},
+    {t:'Navegá el barco', p: touch ? 'En la compu navegás con WASD o flechas. En el teléfono navegás con el joystick de abajo a la izquierda: cuanto más lo empujás en una dirección, más rápido va; al fondo entra el turbo.' : 'Usá WASD o las flechas: W y S regulan velocidad o escota, A y D meten timón a babor y estribor. Mantené Shift para ir mucho más rápido.', k:['W','A','S','D','↑','←','↓','→','Shift = turbo']},
     {t:'Mové la cámara', p: touch ? 'Arrastrá con un dedo para mirar alrededor del barco y pellizcá para acercar o alejar.' : 'Arrastrá con el mouse para orbitar alrededor del barco y usá la rueda para acercar o alejar, sin dejar de navegar.', k: touch ? ['Arrastrar','Pellizcar'] : ['Arrastrar','Rueda']},
     {t:'Cambiá de embarcación', p:'Con Tab cambiás de navío: velero, yate con interior y lancha. También podés elegirlo en el panel Escena, y con H ocultás todos los paneles.', k:['Tab = cambiar navío','H','?']},
   ];
@@ -237,9 +237,11 @@ document.querySelectorAll('#naiamPad button').forEach(b => {
     let dx = (e.clientX - cx) / (r.width/2), dy = (e.clientY - cy) / (r.height/2);
     const m = Math.hypot(dx, dy); if (m > 1){ dx /= m; dy /= m; }
     knob.style.transform = `translate(calc(-50% + ${dx*36}px), calc(-50% + ${dy*36}px))`;
-    setKey('w', dy < -0.35); setKey('s', dy > 0.35); setKey('a', dx < -0.35); setKey('d', dx > 0.35);
+    setKey('w', dy < -0.3); setKey('s', dy > 0.3); setKey('a', dx < -0.3); setKey('d', dx > 0.3);
+    setKey('Shift', m > 0.82);
+    knob.style.background = m > 0.82 ? 'rgba(139,92,246,.75)' : 'rgba(46,230,168,.5)';
   };
-  const end = () => { id = null; knob.style.transform = 'translate(-50%,-50%)'; ['w','a','s','d'].forEach(k => setKey(k, false)); };
+  const end = () => { id = null; knob.style.transform = 'translate(-50%,-50%)'; knob.style.background = 'rgba(46,230,168,.5)'; ['w','a','s','d','Shift'].forEach(k => setKey(k, false)); };
   joy.addEventListener('pointerdown', e => { id = e.pointerId; joy.setPointerCapture(id); move(e); e.preventDefault(); });
   joy.addEventListener('pointermove', e => { if (e.pointerId === id) move(e); });
   joy.addEventListener('pointerup', end); joy.addEventListener('pointercancel', end);
