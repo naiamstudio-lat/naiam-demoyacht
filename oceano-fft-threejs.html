@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Océano FFT — Tessendorf</title>
+<title>Demo Yacht 3D — Naiam Studio × MiradorTec</title>
 <style>
   :root{
     --ink: #e6edf3;
@@ -48,7 +48,7 @@
 
   #naiamLogo{position:fixed;left:14px;top:12px;z-index:30;display:block;width:140px;padding:9px 12px;border-radius:16px;background:rgba(4,12,18,.52);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 8px 28px rgba(0,0,0,.35)}
   #naiamLogo img{width:100%;display:block}
-  #naiamHelp{position:fixed;left:16px;top:88px;z-index:30;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(9,17,24,.66);color:#fff;font:600 16px ui-sans-serif,system-ui;cursor:pointer;backdrop-filter:blur(10px)}
+  #naiamHelp{position:fixed;left:16px;top:92px;z-index:30;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(9,17,24,.66);color:#fff;font:600 16px ui-sans-serif,system-ui;cursor:pointer;backdrop-filter:blur(10px)}
   #naiamGuide{position:fixed;inset:0;z-index:40;display:grid;place-items:end center;padding:24px;background:linear-gradient(to top,rgba(2,8,14,.62),transparent 55%);font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif}
   #naiamGuide[hidden]{display:none}
   .guideCard{width:min(520px,100%);background:rgba(7,15,22,.82);border:1px solid rgba(127,255,212,.28);border-radius:20px;padding:22px 24px;color:#eef7f5;backdrop-filter:blur(16px);box-shadow:0 18px 60px rgba(0,0,0,.45)}
@@ -62,7 +62,7 @@
   .guideDots{display:flex;gap:6px;margin-right:auto}.guideDots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.28)}.guideDots i.on{background:#7fffd4}
   .guideBtn{border:0;border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer;background:linear-gradient(90deg,#2ee6a8,#8b5cf6);color:#04120d}
   .guideSkip{background:none;border:0;color:#a9bfc6;cursor:pointer;font-weight:600}
-  @media(max-width:640px){#naiamLogo{width:112px;left:10px;top:8px;padding:7px 9px;border-radius:13px}#naiamHelp{left:12px;top:72px}#naiamGuide{padding:14px}.guideCard{padding:18px}.guideCard h1{font-size:22px}}
+  @media(max-width:640px){#naiamLogo{width:112px;left:10px;top:8px;padding:7px 9px;border-radius:13px}#naiamHelp{left:12px;top:76px}#naiamGuide{padding:14px}.guideCard{padding:18px}.guideCard h1{font-size:22px}}
 
   #naiamPad{position:fixed;right:14px;bottom:18px;z-index:35;display:none;grid-template-columns:52px 52px 52px;grid-template-rows:52px 52px;gap:8px}
   #naiamPad button{border-radius:16px;border:1px solid rgba(255,255,255,.3);background:rgba(7,15,22,.55);color:#fff;font-size:20px;font-weight:700;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);touch-action:none}
@@ -71,6 +71,13 @@
 
   #naiamSpeed{position:fixed;left:16px;bottom:118px;z-index:30;background:rgba(4,12,18,.55);border:1px solid rgba(127,255,212,.35);color:#eafff6;border-radius:999px;padding:7px 14px;font:700 15px ui-sans-serif,system-ui;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
   #naiamSpeed small{font-weight:600;color:#9fd8c8}
+
+  #naiamNav{position:fixed;left:14px;top:12px;z-index:30;display:flex;align-items:center;gap:14px;padding:9px 14px;border-radius:16px;background:rgba(4,12,18,.52);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 8px 28px rgba(0,0,0,.35)}
+  #naiamNav a{display:block;line-height:0}
+  #naiamNav .logoNaiam{width:118px}
+  #naiamNav .logoMirador{width:118px;border-radius:10px}
+  #naiamNav .x{color:rgba(255,255,255,.65);font:600 15px ui-sans-serif,system-ui}
+  @media(max-width:640px){#naiamNav{left:10px;top:8px;gap:9px;padding:7px 10px;border-radius:13px}#naiamNav .logoNaiam{width:86px}#naiamNav .logoMirador{width:86px}}
 </style>
 
 <script type="importmap">
@@ -92,7 +99,7 @@
 <div id="naiamRings" style="position:fixed;left:16px;bottom:162px;z-index:30;background:rgba(4,12,18,.55);border:1px solid rgba(139,92,246,.5);color:#f1eaff;border-radius:999px;padding:7px 14px;font:700 15px ui-sans-serif,system-ui;backdrop-filter:blur(12px);transition:transform .18s">⭕ 0</div>
 <div id="naiamSpeed">0 kn <small>· WASD navegar · Shift turbo</small></div>
 <div id="hud" hidden>
-  <b>Océano FFT</b> · Tessendorf en GPU
+  <b>Demo Yacht 3D</b> · Naiam Studio × MiradorTec
   <div class="row">
     <span id="hFps">— fps</span>
     <span id="hRes">—</span>
@@ -103,11 +110,15 @@
 </div>
 
 
-<a id="naiamLogo" href="https://naiamstudio.com" target="_blank" rel="noopener" aria-label="Naiam Studio"><img src="naiam-logo.png" alt="Naiam Studio"></a>
+<nav id="naiamNav" aria-label="Naiam Studio y MiradorTec">
+  <a href="https://naiamstudio.com" target="_blank" rel="noopener" aria-label="Naiam Studio"><img class="logoNaiam" src="naiam-logo.png" alt="Naiam Studio"></a>
+  <span class="x">×</span>
+  <a href="https://miradortec.net.ar/" target="_blank" rel="noopener" aria-label="MiradorTec"><img class="logoMirador" src="miradortec-logo.png" alt="MiradorTec"></a>
+</nav>
 <button id="naiamHelp" type="button" aria-label="Ver instrucciones">?</button>
 <div id="naiamGuide" hidden role="dialog" aria-modal="false" aria-label="Instrucciones de navegación">
   <div class="guideCard">
-    <img src="naiam-logo.png" alt="Naiam Studio">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px"><img src="naiam-logo.png" alt="Naiam Studio" style="width:132px;margin:0"><span style="color:rgba(255,255,255,.65);font-weight:600">×</span><img src="miradortec-logo.png" alt="MiradorTec" style="width:132px;margin:0;border-radius:10px"></div>
     <div class="guideKicker" id="guideStep">Paso 1 de 3</div>
     <h1 id="guideTitle"></h1>
     <p id="guideText"></p>
@@ -125,7 +136,7 @@
   const steps = [
     {t:'Navegá el barco', p: touch ? 'En la compu navegás con WASD o flechas. En el teléfono navegás con las flechas táctiles de abajo a la derecha: ▲▼ velocidad o escota, ◀▶ timón.' : 'Usá WASD o las flechas: W y S regulan velocidad o escota, A y D meten timón a babor y estribor. Mantené Shift para ir mucho más rápido.', k:['W','A','S','D','↑','←','↓','→','Shift = turbo']},
     {t:'Mové la cámara', p: touch ? 'Arrastrá con un dedo para mirar alrededor del barco y pellizcá para acercar o alejar.' : 'Arrastrá con el mouse para orbitar alrededor del barco y usá la rueda para acercar o alejar, sin dejar de navegar.', k: touch ? ['Arrastrar','Pellizcar'] : ['Arrastrar','Rueda']},
-    {t:'Cambiá de embarcación', p:'En el panel Escena, arriba a la derecha, podés pasar del velero al yate con interior o a la lancha. Con H ocultás todos los paneles.', k:['Escena','H','?']},
+    {t:'Cambiá de embarcación', p:'Con Tab cambiás de navío: velero, yate con interior y lancha. También podés elegirlo en el panel Escena, y con H ocultás todos los paneles.', k:['Tab = cambiar navío','H','?']},
   ];
   let i = 0;
   const el = id => document.getElementById(id);
@@ -8616,6 +8627,14 @@ muestraAvanzado(false);
 
 addEventListener('keydown', e => {
   if (e.key === 'h' || e.key === 'H') gui.show(gui._hidden);
+  if (e.key === 'Tab'){
+    e.preventDefault();
+    const orden = ['velero', 'yate', 'lancha'];
+    P.tipoBarco = orden[(orden.indexOf(P.tipoBarco) + 1) % orden.length];
+    ponBarco(P.tipoBarco);
+    if (P.pilotar) ponPiloto(true);
+    gui.controllersRecursive().forEach(c => c.updateDisplay());
+  }
 });
 
 /* ------------------------------- Bucle ---------------------------------- */
