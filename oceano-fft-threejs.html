@@ -89,7 +89,7 @@
   <p>Espectro de Elfouhaily, transformada rápida de Fourier en GPU y tres cascadas de escala.</p>
 </div></div>
 
-<div id="naiamRings" style="position:fixed;left:16px;bottom:162px;z-index:30;background:rgba(4,12,18,.55);border:1px solid rgba(139,92,246,.5);color:#f1eaff;border-radius:999px;padding:7px 14px;font:700 15px ui-sans-serif,system-ui;backdrop-filter:blur(12px)">⭕ 0</div>
+<div id="naiamRings" style="position:fixed;left:16px;bottom:162px;z-index:30;background:rgba(4,12,18,.55);border:1px solid rgba(139,92,246,.5);color:#f1eaff;border-radius:999px;padding:7px 14px;font:700 15px ui-sans-serif,system-ui;backdrop-filter:blur(12px);transition:transform .18s">⭕ 0</div>
 <div id="naiamSpeed">0 kn <small>· WASD navegar · Shift turbo</small></div>
 <div id="hud" hidden>
   <b>Océano FFT</b> · Tessendorf en GPU
@@ -6677,10 +6677,13 @@ function actualizaAnillos(t){
     const rx2 = m.position.x - e.x, rz2 = m.position.z - e.z;
     const ad2 = rx2 * e.dx + rz2 * e.dz;
     const lat2 = Math.abs(-rx2 * e.dz + rz2 * e.dx);
-    if (!m.userData.pasado && Math.abs(ad2) < 4 && lat2 < 8){
-      m.userData.pasado = true; anillosPasados++;
+    if (!m.userData.pasado && Math.abs(ad2) < 5 && lat2 < 8.5){
+      // recolectado: suma al contador y el anillo renace bien adelante
+      anillosPasados++;
       const el = document.getElementById('naiamRings');
-      if (el) el.textContent = '⭕ ' + anillosPasados;
+      if (el){ el.textContent = '⭕ ' + anillosPasados; el.style.transform = 'scale(1.25)'; setTimeout(() => el.style.transform = '', 180); }
+      const d = 460 + Math.random() * 180, lat = (Math.random() - 0.5) * 90;
+      m.position.set(e.x + e.dx * d - e.dz * lat, 7, e.z + e.dz * d + e.dx * lat);
     }
     maxDist = Math.max(maxDist, ad2);
   }
