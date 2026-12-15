@@ -93,7 +93,7 @@
     <span id="hRes">—</span>
     <span id="hHs">—</span>
   </div>
-  <div class="hint" id="hPiloto" hidden><b id="hNudos">0 kn</b> · <b>W/S</b> o ↑/↓ velocidad · <b>A/D</b> o ←/→ timón</div>
+  <div class="hint" id="hPiloto" hidden><b id="hNudos">0 kn</b> · <b>W/S</b> o ↑/↓ velocidad · <b>A/D</b> o ←/→ timón · <b>Shift</b> turbo</div>
   <div class="hint">Arrastra para orbitar · rueda para acercar · <b>H</b> oculta los controles</div>
 </div>
 
@@ -118,7 +118,7 @@
 (() => {
   const touch = matchMedia('(pointer: coarse)').matches;
   const steps = [
-    {t:'Navegá el barco', p: touch ? 'En la compu navegás con WASD o flechas. En el teléfono navegás con las flechas táctiles de abajo a la derecha: ▲▼ velocidad o escota, ◀▶ timón.' : 'Usá WASD o las flechas: W y S regulan velocidad o escota, A y D meten timón a babor y estribor.', k:['W','A','S','D','↑','←','↓','→']},
+    {t:'Navegá el barco', p: touch ? 'En la compu navegás con WASD o flechas. En el teléfono navegás con las flechas táctiles de abajo a la derecha: ▲▼ velocidad o escota, ◀▶ timón.' : 'Usá WASD o las flechas: W y S regulan velocidad o escota, A y D meten timón a babor y estribor. Mantené Shift para ir mucho más rápido.', k:['W','A','S','D','↑','←','↓','→','Shift = turbo']},
     {t:'Mové la cámara', p: touch ? 'Arrastrá con un dedo para mirar alrededor del barco y pellizcá para acercar o alejar.' : 'Arrastrá con el mouse para orbitar alrededor del barco y usá la rueda para acercar o alejar, sin dejar de navegar.', k: touch ? ['Arrastrar','Pellizcar'] : ['Arrastrar','Rueda']},
     {t:'Cambiá de embarcación', p:'En el panel Escena, arriba a la derecha, podés pasar del velero al yate con interior o a la lancha. Con H ocultás todos los paneles.', k:['Escena','H','?']},
   ];
@@ -6479,7 +6479,7 @@ function navegaVelero(tipo, dt){
   const twa = Math.acos(Math.max(-1, Math.min(1, -(hx * wx + hz * wz) / Math.max(U, 1e-3))));
   const vCasco = 0.42 * Math.sqrt(9.81 * tipo.eslora);
   const polar = _sstep(0.52, 0.96, twa) * (0.78 + 0.22 * Math.sin(twa));
-  const objetivo = Math.max(0.8, vCasco * polar * Math.tanh(U / 7)) * (P.pilotar ? (piloto.trim ?? 1) : 1);
+  const objetivo = Math.max(0.8, vCasco * polar * Math.tanh(U / 7)) * (P.pilotar ? (piloto.trim ?? 1) * (piloto.teclas.has('boost') ? 2.2 : 1) : 1);
   if (dt > 0) e.vel += (objetivo - e.vel) * (1 - Math.exp(-dt / 8));
   // Viento aparente (flujo que ven las velas) y su ángulo con la proa.
   const ax = wx - hx * e.vel, az = wz - hz * e.vel, aws = Math.hypot(ax, az) || 1e-3;
@@ -6569,7 +6569,7 @@ function rumboVelero(dt){
    ←/→ meten timón a babor o a estribor; al soltar, el timón vuelve al centro. */
 const piloto = { teclas: new Set(), vObj: 0, timon: 0, x: 0, z: 0, trim: 1 };
 const TECLAS_PILOTO = { w: 'avante', arrowup: 'avante', s: 'atras', arrowdown: 'atras',
-                        a: 'babor', arrowleft: 'babor', d: 'estribor', arrowright: 'estribor' };
+                        a: 'babor', arrowleft: 'babor', d: 'estribor', arrowright: 'estribor', shift: 'boost' };
 addEventListener('keydown', e => {
   const t = TECLAS_PILOTO[e.key.toLowerCase()];
   if (!t || !P.pilotar || (e.target.tagName === 'INPUT' && e.target.type === 'text')) return;
@@ -6580,14 +6580,15 @@ addEventListener('blur', () => piloto.teclas.clear());
 function pilota(tipo, dt){
   const e = estadoBarco, k = piloto.teclas;
   const mando = (k.has('avante') ? 1 : 0) - (k.has('atras') ? 1 : 0);
-  piloto.vObj = Math.min(tipo.vMax, Math.max(0, piloto.vObj + mando * 4 * dt));
+  const boost = k.has('boost') ? 2 : 1;
+  piloto.vObj = Math.min(tipo.vMax * boost, Math.max(0, piloto.vObj + mando * 4 * boost * dt));
   const pide = (k.has('babor') ? 1 : 0) - (k.has('estribor') ? 1 : 0);
   const paso = (pide ? 1.5 : 3) * dt;
   piloto.timon += Math.max(-paso, Math.min(paso, pide - piloto.timon));
   // Acelera en ~3 s y frena en ~5: sin marcha atrás, lo para el arrastre. En el giro el
   // casco va derrapando y el timón frena: con todo el timón se pierde ~25 % de velocidad.
   const vPide = piloto.vObj * (1 - 0.25 * Math.abs(piloto.timon) * Math.tanh(e.vel / 6));
-  e.vel += (vPide - e.vel) * (1 - Math.exp(-dt / (vPide > e.vel ? 3 : 5)));
+  e.vel += (vPide - e.vel) * (1 - Math.exp(-dt / (vPide > e.vel ? (boost > 1 ? 1.2 : 3) : 5)));
   // Radio de giro de ~60 m con todo el timón a toda máquina; parado no gobierna. Bajar
   // el ángulo del rumbo lleva la proa hacia babor (+x del casco, (dz, −dx) en el mundo).
   const h = Math.atan2(e.dz, e.dx) - piloto.timon * 0.33 * Math.tanh(e.vel / 4) * dt;
@@ -6610,7 +6611,7 @@ function pilotaVelero(dt){
   const mando = (k.has('avante') ? 1 : 0) - (k.has('atras') ? 1 : 0);
   piloto.trim = Math.min(1, Math.max(0.15, (piloto.trim ?? 1) + mando * 0.5 * dt));
   const pide = (k.has('babor') ? 1 : 0) - (k.has('estribor') ? 1 : 0);
-  const h = Math.atan2(e.dz, e.dx) - pide * 0.35 * Math.tanh(Math.max(e.vel, 1) / 3) * dt;
+  const h = Math.atan2(e.dz, e.dx) - pide * 0.35 * (k.has('boost') ? 1.6 : 1) * Math.tanh(Math.max(e.vel, 1) / 3) * dt;
   e.dx = Math.cos(h); e.dz = Math.sin(h);
 }
 // Al empezar a pilotar la cámara se pone detrás del barco; al dejarlo, el barco sigue
