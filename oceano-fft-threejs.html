@@ -1258,7 +1258,7 @@ const P = {
   // Pasadas de los barcos que se pueden quitar para ganar fps (F0: ~5 % y ~3 % de la GPU).
   reflejoBarco: true,
   sombraBarco: true,
-  tipoBarco: 'velero',
+  tipoBarco: 'yate',
   pilotar: true,
   interaccion: true,
   velBarco: 7.0,
@@ -8702,7 +8702,7 @@ addEventListener('keydown', e => {
   if (e.key === 'h' || e.key === 'H') gui.show(gui._hidden);
   if (e.key === 'Tab'){
     e.preventDefault();
-    const orden = ['velero', 'yate', 'lancha'];
+    const orden = ['yate', 'velero', 'lancha'];
     P.tipoBarco = orden[(orden.indexOf(P.tipoBarco) + 1) % orden.length];
     ponBarco(P.tipoBarco);
     if (P.pilotar) ponPiloto(true);
