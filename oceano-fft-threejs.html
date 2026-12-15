@@ -78,8 +78,24 @@
   #naiamNav .logoMirador{width:118px;border-radius:10px}
   #naiamNav .x{color:rgba(255,255,255,.65);font:600 15px ui-sans-serif,system-ui}
   @media(max-width:640px){#naiamNav{left:10px;top:8px;gap:9px;padding:7px 10px;border-radius:13px}#naiamNav .logoNaiam{width:86px}#naiamNav .logoMirador{width:86px}}
+
+  #boot{background:radial-gradient(60% 50% at 50% 42%,rgba(46,230,168,.14),transparent 70%),radial-gradient(50% 40% at 70% 60%,rgba(139,92,246,.16),transparent 70%),#04080c;transition:opacity .6s}
+  .splashTitle{font-family:"Dancing Script",cursive;font-weight:700;font-size:clamp(3.4rem,13vw,8.5rem);line-height:1.05;color:#fff;text-shadow:0 0 18px rgba(46,230,168,.45),0 0 46px rgba(139,92,246,.4),0 2px 22px rgba(0,0,0,.6)}
+  .splashBar{width:min(340px,70vw);height:3px;margin:22px auto 18px;border-radius:99px;background:linear-gradient(90deg,#2ee6a8,#8b5cf6);box-shadow:0 0 14px rgba(46,230,168,.55)}
+  .splashCollab{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#b9d6d2}
+  .splashLogos{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:14px}
+  .splashLogos img{width:150px}
+  .splashLogos .mir{border-radius:12px}
+  .splashLogos .x{color:rgba(255,255,255,.65);font-weight:600}
+  #naiamJoy{position:fixed;left:18px;bottom:22px;z-index:35;width:128px;height:128px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(7,15,22,.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:none;touch-action:none}
+  #naiamJoy .knob{position:absolute;left:50%;top:50%;width:54px;height:54px;border-radius:50%;background:rgba(46,230,168,.5);border:1px solid rgba(255,255,255,.55);transform:translate(-50%,-50%)}
+  #naiamJoy .lbl{position:absolute;left:0;right:0;bottom:-20px;text-align:center;color:#dff5ef;font:700 10px ui-sans-serif,system-ui;letter-spacing:.18em}
+  #naiamTurbo{position:fixed;right:18px;bottom:34px;z-index:35;width:92px;height:92px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(139,92,246,.45);color:#fff;font:800 14px ui-sans-serif,system-ui;backdrop-filter:blur(12px);display:none;touch-action:none}
+  #naiamTurbo:active{background:rgba(46,230,168,.65)}
+  @media(pointer:coarse){#naiamJoy{display:block}#naiamTurbo{display:block}#naiamPad{display:none!important}}
 </style>
 
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
 <script type="importmap">
 {
   "imports": {
@@ -92,8 +108,11 @@
 <body>
 
 <div id="boot"><div>
-  <div style="font-size:15px;margin-bottom:8px">Preparando el mar…</div>
-  <p>Espectro de Elfouhaily, transformada rápida de Fourier en GPU y tres cascadas de escala.</p>
+  <div class="splashTitle">Océano Inmersivo</div>
+  <div class="splashBar"></div>
+  <div class="splashCollab">Naiam Studio en colaboración con MiradorTec</div>
+  <div class="splashLogos"><img src="naiam-logo.png" alt="Naiam Studio"><span class="x">×</span><img class="mir" src="miradortec-logo.png" alt="MiradorTec"></div>
+  <p style="margin-top:18px">Preparando el mar…</p>
 </div></div>
 
 <div id="naiamRings" style="position:fixed;left:16px;bottom:162px;z-index:30;background:rgba(4,12,18,.55);border:1px solid rgba(139,92,246,.5);color:#f1eaff;border-radius:999px;padding:7px 14px;font:700 15px ui-sans-serif,system-ui;backdrop-filter:blur(12px);transition:transform .18s">⭕ 0</div>
@@ -134,7 +153,7 @@
 (() => {
   const touch = matchMedia('(pointer: coarse)').matches;
   const steps = [
-    {t:'Navegá el barco', p: touch ? 'En la compu navegás con WASD o flechas. En el teléfono navegás con las flechas táctiles de abajo a la derecha: ▲▼ velocidad o escota, ◀▶ timón.' : 'Usá WASD o las flechas: W y S regulan velocidad o escota, A y D meten timón a babor y estribor. Mantené Shift para ir mucho más rápido.', k:['W','A','S','D','↑','←','↓','→','Shift = turbo']},
+    {t:'Navegá el barco', p: touch ? 'En la compu navegás con WASD o flechas. En el teléfono navegás con el joystick de abajo a la izquierda y el botón TURBO de la derecha para ir más rápido.' : 'Usá WASD o las flechas: W y S regulan velocidad o escota, A y D meten timón a babor y estribor. Mantené Shift para ir mucho más rápido.', k:['W','A','S','D','↑','←','↓','→','Shift = turbo']},
     {t:'Mové la cámara', p: touch ? 'Arrastrá con un dedo para mirar alrededor del barco y pellizcá para acercar o alejar.' : 'Arrastrá con el mouse para orbitar alrededor del barco y usá la rueda para acercar o alejar, sin dejar de navegar.', k: touch ? ['Arrastrar','Pellizcar'] : ['Arrastrar','Rueda']},
     {t:'Cambiá de embarcación', p:'Con Tab cambiás de navío: velero, yate con interior y lancha. También podés elegirlo en el panel Escena, y con H ocultás todos los paneles.', k:['Tab = cambiar navío','H','?']},
   ];
@@ -177,6 +196,33 @@ document.querySelectorAll('#naiamPad button').forEach(b => {
   b.addEventListener('pointercancel', up);
   b.addEventListener('pointerleave', up);
 });
+</script>
+
+
+<div id="naiamJoy" aria-label="Joystick de navegación"><div class="knob"></div><div class="lbl">NAVEGAR</div></div>
+<button id="naiamTurbo" type="button" aria-label="Turbo">TURBO</button>
+<script>
+(() => {
+  const joy = document.getElementById('naiamJoy'), knob = joy.querySelector('.knob');
+  const active = new Set();
+  const setKey = (k, on) => { if (on === active.has(k)) return; on ? active.add(k) : active.delete(k);
+    dispatchEvent(new KeyboardEvent(on ? 'keydown' : 'keyup', {key:k})); };
+  let id = null;
+  const move = e => {
+    const r = joy.getBoundingClientRect(), cx = r.left + r.width/2, cy = r.top + r.height/2;
+    let dx = (e.clientX - cx) / (r.width/2), dy = (e.clientY - cy) / (r.height/2);
+    const m = Math.hypot(dx, dy); if (m > 1){ dx /= m; dy /= m; }
+    knob.style.transform = `translate(calc(-50% + ${dx*36}px), calc(-50% + ${dy*36}px))`;
+    setKey('w', dy < -0.35); setKey('s', dy > 0.35); setKey('a', dx < -0.35); setKey('d', dx > 0.35);
+  };
+  const end = () => { id = null; knob.style.transform = 'translate(-50%,-50%)'; ['w','a','s','d'].forEach(k => setKey(k, false)); };
+  joy.addEventListener('pointerdown', e => { id = e.pointerId; joy.setPointerCapture(id); move(e); e.preventDefault(); });
+  joy.addEventListener('pointermove', e => { if (e.pointerId === id) move(e); });
+  joy.addEventListener('pointerup', end); joy.addEventListener('pointercancel', end);
+  const turbo = document.getElementById('naiamTurbo');
+  turbo.addEventListener('pointerdown', e => { e.preventDefault(); dispatchEvent(new KeyboardEvent('keydown', {key:'Shift'})); });
+  ['pointerup','pointercancel','pointerleave'].forEach(ev => turbo.addEventListener(ev, () => dispatchEvent(new KeyboardEvent('keyup', {key:'Shift'}))));
+})();
 </script>
 
 <script type="module">
@@ -8988,7 +9034,7 @@ ajustaTamano();   // dimensiona también el target del reflejo de objetos
   const fija = q && Object.keys(CALIDADES).find(k => k.toLowerCase() === q.toLowerCase());
   if (fija) terminaAutoCalidad(fija, false);
 }
-document.getElementById('boot').remove();
+{ const b = document.getElementById('boot'); setTimeout(() => { b.style.opacity = '0'; setTimeout(() => b.remove(), 650); }, 1300); }
 document.getElementById('hud').hidden = false;
 frame();
 </script>
