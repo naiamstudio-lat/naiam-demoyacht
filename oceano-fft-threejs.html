@@ -4,6 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Demo Ocean — Naiam Studio × MiradorTec</title>
+<meta name="description" content="Océano Inmersivo: navegá un velero, un yate y una lancha en 3D desde el navegador. Naiam Studio en colaboración con MiradorTec.">
+<link rel="canonical" href="https://ocean.naiamstudio.com/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Naiam Studio">
+<meta property="og:title" content="Demo Ocean — Océano Inmersivo">
+<meta property="og:description" content="Navegá en 3D desde el navegador y recolectá anillos. Naiam Studio en colaboración con MiradorTec.">
+<meta property="og:url" content="https://ocean.naiamstudio.com/">
+<meta property="og:image" content="https://ocean.naiamstudio.com/og-image.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Demo Ocean — Océano Inmersivo">
+<meta name="twitter:description" content="Navegá en 3D desde el navegador y recolectá anillos. Naiam Studio × MiradorTec.">
+<meta name="twitter:image" content="https://ocean.naiamstudio.com/og-image.jpg">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="favicon.png">
 <style>
   :root{
@@ -94,6 +106,17 @@
   #naiamTurbo{position:fixed;right:18px;bottom:34px;z-index:35;width:92px;height:92px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(139,92,246,.45);color:#fff;font:800 14px ui-sans-serif,system-ui;backdrop-filter:blur(12px);display:none;touch-action:none}
   #naiamTurbo:active{background:rgba(46,230,168,.65)}
   @media(pointer:coarse){#naiamJoy{display:block}#naiamTurbo{display:block}#naiamPad{display:none!important}}
+
+  @media(max-width:700px){
+    #hud{display:none!important}
+    .lil-gui.root{--width:210px;width:210px;max-height:46vh;font-size:11px;top:64px}
+    #naiamNav .logoNaiam{width:74px}#naiamNav .logoMirador{width:74px}
+    #naiamHelp{top:64px;width:30px;height:30px}
+    #naiamJoy{width:112px;height:112px;left:14px;bottom:34px}
+    #naiamTurbo{width:80px;height:80px;right:14px;bottom:50px;font-size:12px}
+    #naiamSpeed{left:14px;bottom:196px;font-size:13px;padding:6px 11px}
+    #naiamRings{left:14px!important;bottom:240px!important;font-size:13px!important;padding:6px 11px!important}
+  }
 </style>
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
@@ -8367,7 +8390,8 @@ function aplicaCielo(){
   syncUniforms(); refresh();
 }
 
-const gui = new GUI({ title: 'Océano', width: 306 });
+const gui = new GUI({ title: 'Escena', width: 306 });
+if (matchMedia('(pointer: coarse)').matches) gui.close();
 
 const gSim = gui.addFolder('Oleaje');
 gSim.add(P, 'velocidadViento', 1, 32, 0.1).name('viento (m/s)').onChange(() => sim.markDirty());
